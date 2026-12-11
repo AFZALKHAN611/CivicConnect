@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Authorities - CivicConnect</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #07111f;
+            --background-light: #0b1930;
+            --surface: rgba(17, 35, 59, 0.82);
+            --surface-light: rgba(25, 48, 75, 0.75);
+            --cyan: #00d9ff;
+            --cyan-light: #67e8f9;
+            --text: #e5f3ff;
+            --muted: #91a8c0;
+            --border: rgba(103, 232, 249, 0.16);
+            --danger: #fb7185;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 15% 10%, rgba(0, 217, 255, 0.09), transparent 30%),
+                radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.12), transparent 30%),
+                var(--background);
+
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(7, 17, 31, 0.94);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+            backdrop-filter: blur(16px);
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 22px;
+            font-weight: 750;
+            letter-spacing: 0.4px;
+        }
+
+        .navbar-brand:hover {
+            color: var(--cyan);
+        }
+
+        .navbar-brand i {
+            color: var(--cyan);
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.25s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(110deg, #0891b2, #06b6d4) !important;
+            border: 1px solid #06b6d4 !important;
+            color: #031522 !important;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(110deg, #06b6d4, #67e8f9) !important;
+            border-color: var(--cyan-light) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 0 18px rgba(0, 217, 255, 0.2);
+        }
+
+        .btn-danger {
+            background: rgba(225, 29, 72, 0.16) !important;
+            border: 1px solid rgba(251, 113, 133, 0.5) !important;
+            color: #fda4af !important;
+        }
+
+        .btn-danger:hover {
+            background: #be123c !important;
+            border-color: #be123c !important;
+            color: white !important;
+        }
+
+        .btn-outline-light {
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(0, 217, 255, 0.12);
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            background:
+                linear-gradient(120deg,
+                    rgba(10, 35, 62, 0.95),
+                    rgba(9, 65, 91, 0.78));
+
+            border: 1px solid var(--border);
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-top: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(0, 217, 255, 0.08);
+            right: -60px;
+            top: -100px;
+            filter: blur(5px);
+        }
+
+        .page-header h2 {
+            font-weight: 750;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header h2 i {
+            color: var(--cyan);
+        }
+
+        .page-header p {
+            color: #b8d7e8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* STATISTICS */
+
+        .stat-card,
+        .main-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(14px);
+        }
+
+        .stat-card {
+            padding: 23px;
+            height: 100%;
+            transition: 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 217, 255, 0.4);
+            box-shadow: 0 12px 30px rgba(0, 217, 255, 0.08);
+        }
+
+        .stat-icon {
+            width: 47px;
+            height: 47px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 14px;
+            background: rgba(0, 217, 255, 0.12);
+            color: var(--cyan);
+            border: 1px solid var(--border);
+        }
+
+        .icon-green {
+            background: rgba(34, 197, 94, 0.12);
+            color: #4ade80;
+        }
+
+        .icon-purple {
+            background: rgba(167, 139, 250, 0.12);
+            color: #c4b5fd;
+        }
+
+        .stat-card h2 {
+            font-size: 29px;
+            font-weight: 750;
+            margin-bottom: 4px;
+            color: white;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* MAIN CARD */
+
+        .main-card {
+            margin-top: 25px;
+        }
+
+        .main-card .card-body {
+            padding: 25px;
+        }
+
+        .main-card h5 {
+            color: white;
+        }
+
+        .main-card h5 i {
+            color: var(--cyan) !important;
+        }
+
+        .main-card small {
+            color: var(--muted) !important;
+        }
+
+        /* INPUTS */
+
+        .form-control,
+        .form-select {
+            background: rgba(5, 18, 34, 0.8);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 11px 13px;
+        }
+
+        .form-control::placeholder {
+            color: #718ba5;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: rgba(5, 18, 34, 0.95);
+            color: white;
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.12);
+        }
+
+        .form-select option {
+            background: #0b1930;
+            color: white;
+        }
+
+        .form-label {
+            color: #c7d9e9;
+        }
+
+        /* TABLE */
+
+        .table {
+            vertical-align: middle;
+            margin-bottom: 0;
+            color: var(--text);
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--text);
+            --bs-table-hover-bg: rgba(0, 217, 255, 0.045);
+            --bs-table-hover-color: white;
+            --bs-border-color: rgba(103, 232, 249, 0.1);
+        }
+
+        .table thead th {
+            background: rgba(0, 217, 255, 0.08);
+            color: var(--cyan-light);
+            font-size: 13px;
+            padding: 16px 14px;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table tbody td {
+            padding: 15px 14px;
+            font-size: 14px;
+            color: #c5d7e8;
+        }
+
+        .table tbody tr {
+            border-bottom: 1px solid rgba(103, 232, 249, 0.07);
+        }
+
+        .table tbody tr:hover {
+            background: rgba(0, 217, 255, 0.045);
+        }
+
+        /* DEPARTMENT BADGE */
+
+        .department-badge {
+            background: rgba(0, 217, 255, 0.12);
+            color: var(--cyan-light);
+            padding: 7px 11px;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+
+        /* LOADING */
+
+        .spinner-border {
+            color: var(--cyan) !important;
+        }
+
+        #loadingMessage {
+            color: var(--muted);
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 42px;
+            display: block;
+            margin-bottom: 12px;
+            color: var(--cyan);
+        }
+
+        /* MODALS */
+
+        .modal-content {
+            background: #0d1d32;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            color: var(--text);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .modal-header {
+            background: linear-gradient(110deg, #102b46, #10445b);
+            border-bottom: 1px solid var(--border);
+            border-radius: 15px 15px 0 0;
+            padding: 20px 23px;
+        }
+
+        .modal-title {
+            font-weight: 750;
+            color: white;
+        }
+
+        .modal-title i {
+            color: var(--cyan) !important;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+
+        .modal .form-control,
+        .modal .form-select {
+            background: rgba(5, 18, 34, 0.9);
+            color: white;
+        }
+
+        .modal .form-control:focus,
+        .modal .form-select:focus {
+            background: rgba(5, 18, 34, 0.95);
+            color: white;
+        }
+
+        /* ALERTS */
+
+        .alert {
+            border-radius: 10px;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #fcd34d;
+        }
+
+        .alert-success {
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #86efac;
+        }
+
+        .alert-danger {
+            background: rgba(225, 29, 72, 0.12);
+            border: 1px solid rgba(251, 113, 133, 0.3);
+            color: #fda4af;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            color: #718ba5;
+            padding: 25px 10px;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .page-header {
+                padding: 22px;
+            }
+
+            .page-header h2 {
+                font-size: 23px;
+            }
+
+            .main-card .card-body {
+                padding: 15px;
+            }
+
+            .navbar-brand {
+                font-size: 18px;
+            }
+
+            .stat-card {
+                padding: 17px;
+            }
+
+            .stat-card h2 {
+                font-size: 24px;
+            }
+
+            .navbar .container-fluid {
+                gap: 10px;
+            }
+
+            .navbar .container-fluid > div {
+                display: flex;
+                gap: 7px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark">
+
+        <div class="container-fluid px-4">
+
+            <a class="navbar-brand" href="/admin-dashboard">
+                <i class="bi bi-shield-check me-2"></i>
+                CivicConnect
+            </a>
+
+            <div>
+
+                <a href="/admin-dashboard"
+                    class="btn btn-outline-light btn-sm me-2">
+
+                    <i class="bi bi-speedometer2 me-1"></i>
+                    Dashboard
+
+                </a>
+
+                <button class="btn btn-danger btn-sm" onclick="logout()">
+
+                    <i class="bi bi-box-arrow-right me-1"></i>
+                    Logout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <div class="container py-4">
+
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+
+            <h2>
+                <i class="bi bi-people-fill me-2"></i>
+                Manage Authorities
+            </h2>
+
+            <p class="mb-0 mt-2">
+                Create, view and manage department authority accounts.
+            </p>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+        <div class="row g-3">
+
+            <div class="col-md-4 col-12">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                    <h2 id="totalAuthorities">0</h2>
+
+                    <p>Total Authorities</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4 col-6">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-green">
+                        <i class="bi bi-building"></i>
+                    </div>
+
+                    <h2 id="totalDepartments">0</h2>
+
+                    <p>Departments</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4 col-6">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-purple">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <h2 style="color: #4ade80;">Active</h2>
+
+                    <p>Page Status</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AUTHORITY TABLE -->
+        <div class="card main-card">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap mb-4 gap-3">
+
+                    <div>
+
+                        <h5 class="fw-bold mb-1">
+
+                            <i class="bi bi-list-ul me-2"></i>
+                            Registered Authorities
+
+                        </h5>
+
+                        <small>
+                            View and manage registered authority accounts.
+                        </small>
+
+                    </div>
+
+
+                    <button class="btn btn-primary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#addAuthorityModal">
+
+                        <i class="bi bi-plus-circle me-1"></i>
+                        Add New Authority
+
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH -->
+                <div class="mb-3">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="form-control"
+                        style="max-width: 350px;"
+                        placeholder="Search by name, email or department..."
+                        oninput="searchAuthorities()">
+
+                </div>
+
+
+                <!-- LOADING -->
+                <div id="loadingMessage" class="text-center py-4">
+
+                    <div class="spinner-border"></div>
+
+                    <p class="mt-2 mb-0">
+                        Loading authorities...
+                    </p>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle"
+                        id="authorityTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>Authority ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Department</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="authorityTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- EMPTY MESSAGE -->
+                <div id="emptyMessage" class="empty-state d-none">
+
+                    <i class="bi bi-person-x"></i>
+
+                    <h6>No authorities found</h6>
+
+                    <p class="mb-0">
+                        Try changing your search.
+                    </p>
+
+                </div>
+
+
+                <!-- ERROR MESSAGE -->
+                <div id="errorMessage" class="alert alert-danger d-none"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD AUTHORITY MODAL -->
+    <div class="modal fade" id="addAuthorityModal" tabindex="-1">
+
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+
+                        <i class="bi bi-person-plus me-2"></i>
+                        Create Authority Account
+
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+                    <div id="formMessage"></div>
+
+                    <form id="authorityForm">
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Full Name
+                            </label>
+
+                            <input type="text"
+                                id="name"
+                                class="form-control"
+                                required
+                                maxlength="100">
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                id="email"
+                                class="form-control"
+                                required>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Phone Number
+                            </label>
+
+                            <input type="text"
+                                id="phone"
+                                class="form-control"
+                                maxlength="20">
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Password
+                            </label>
+
+                            <input type="password"
+                                id="password"
+                                class="form-control"
+                                required
+                                minlength="8">
+
+                            <small style="color: var(--muted);">
+                                Minimum 8 characters.
+                            </small>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Assign Department
+                            </label>
+
+                            <select id="department_id"
+                                class="form-select"
+                                required>
+
+                                <option value="">Select Department</option>
+
+                                <option value="1">Road Maintenance</option>
+
+                                <option value="2">Electrical</option>
+
+                                <option value="3">Sanitation and Drainage</option>
+
+                                <option value="4">Waste Management</option>
+
+                                <option value="5">Water Supply</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <button type="submit"
+                            id="createButton"
+                            class="btn btn-primary w-100">
+
+                            <i class="bi bi-person-plus me-1"></i>
+                            Create Authority
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div class="modal fade" id="deleteAuthorityModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" style="color: #fda4af;">
+
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        Delete Authority
+
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+                    <p>
+                        Are you sure you want to delete this authority account?
+                    </p>
+
+                    <div class="alert alert-warning">
+
+                        <strong id="deleteAuthorityName"></strong>
+
+                        <br>
+
+                        <small id="deleteAuthorityEmail"></small>
+
+                    </div>
+
+                    <p style="color: #fda4af;" class="small mb-0">
+                        This action may affect records associated with this account.
+                        Please confirm only if you are certain.
+                    </p>
+
+                    <div id="deleteError"
+                        class="alert alert-danger d-none mt-3">
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                        class="btn btn-outline-light"
+                        data-bs-dismiss="modal">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button type="button"
+                        class="btn btn-danger"
+                        id="confirmDeleteButton"
+                        onclick="deleteAuthority()">
+
+                        <i class="bi bi-trash me-1"></i>
+                        Delete Authority
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="footer">
+
+        <p class="mb-1">
+            © 2026 CivicConnect. All rights reserved.
+        </p>
+
+        <small>
+            AI-Powered Public Grievance Management System
+        </small>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+
+        let allAuthorities = [];
+
+        let selectedAuthorityId = null;
+
+
+        // HTML ESCAPING
+        function escapeHTML(value) {
+
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        // LOAD AUTHORITIES
+        async function loadAuthorities() {
+
+            const loading = document.getElementById("loadingMessage");
+
+            const error = document.getElementById("errorMessage");
+
+            const empty = document.getElementById("emptyMessage");
+
+            const tableBody = document.getElementById("authorityTableBody");
+
+
+            loading.classList.remove("d-none");
+
+            error.classList.add("d-none");
+
+            empty.classList.add("d-none");
+
+
+            try {
+
+                const response = await fetch("/api/admin/authorities", {
+                    method: "GET",
+                    credentials: "same-origin"
+                });
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to load authorities."
+                    );
+
+                }
+
+
+                allAuthorities = data.authorities || [];
+
+
+                document.getElementById("totalAuthorities").textContent =
+                    data.total_authorities ?? allAuthorities.length;
+
+
+                const departments = new Set(
+                    allAuthorities.map(a => a.department_id)
+                );
+
+
+                document.getElementById("totalDepartments").textContent =
+                    departments.size;
+
+
+                displayAuthorities(allAuthorities);
+
+
+            } catch (err) {
+
+                tableBody.innerHTML = "";
+
+                error.textContent = err.message;
+
+                error.classList.remove("d-none");
+
+
+            } finally {
+
+                loading.classList.add("d-none");
+
+            }
+
+        }
+
+
+        // DISPLAY AUTHORITIES
+        function displayAuthorities(authorities) {
+
+            const tableBody = document.getElementById("authorityTableBody");
+
+            const empty = document.getElementById("emptyMessage");
+
+
+            tableBody.innerHTML = "";
+
+
+            if (authorities.length === 0) {
+
+                empty.classList.remove("d-none");
+
+                return;
+
+            }
+
+
+            empty.classList.add("d-none");
+
+
+            authorities.forEach(authority => {
+
+                const row = document.createElement("tr");
+
+
+                const values = [
+                    authority.authority_id,
+                    authority.name,
+                    authority.email,
+                    authority.phone || "Not provided"
+                ];
+
+
+                values.forEach(value => {
+
+                    const cell = document.createElement("td");
+
+                    cell.textContent = value;
+
+                    row.appendChild(cell);
+
+                });
+
+
+                // DEPARTMENT
+                const departmentCell = document.createElement("td");
+
+                const badge = document.createElement("span");
+
+                badge.className = "department-badge";
+
+                badge.textContent =
+                    authority.department_name || "Not assigned";
+
+                departmentCell.appendChild(badge);
+
+                row.appendChild(departmentCell);
+
+
+                // ACTIONS
+                const actionCell = document.createElement("td");
+
+                const deleteButton = document.createElement("button");
+
+                deleteButton.className = "btn btn-danger btn-sm";
+
+                deleteButton.innerHTML = `
+                    <i class="bi bi-trash me-1"></i>
+                    Delete
+                `;
+
+
+                deleteButton.addEventListener("click", () => {
+
+                    openDeleteModal(authority);
+
+                });
+
+
+                actionCell.appendChild(deleteButton);
+
+                row.appendChild(actionCell);
+
+
+                tableBody.appendChild(row);
+
+            });
+
+        }
+
+
+        // SEARCH AUTHORITIES
+        function searchAuthorities() {
+
+            const searchValue = document
+                .getElementById("searchInput")
+                .value
+                .toLowerCase()
+                .trim();
+
+
+            const filtered = allAuthorities.filter(authority => {
+
+                return (
+
+                    String(authority.authority_id)
+                        .toLowerCase()
+                        .includes(searchValue) ||
+
+                    (authority.name || "")
+                        .toLowerCase()
+                        .includes(searchValue) ||
+
+                    (authority.email || "")
+                        .toLowerCase()
+                        .includes(searchValue) ||
+
+                    (authority.phone || "")
+                        .toLowerCase()
+                        .includes(searchValue) ||
+
+                    (authority.department_name || "")
+                        .toLowerCase()
+                        .includes(searchValue)
+
+                );
+
+            });
+
+
+            displayAuthorities(filtered);
+
+        }
+
+
+        // OPEN DELETE CONFIRMATION
+        function openDeleteModal(authority) {
+
+            selectedAuthorityId = authority.authority_id;
+
+
+            document.getElementById("deleteAuthorityName").textContent =
+                authority.name;
+
+            document.getElementById("deleteAuthorityEmail").textContent =
+                authority.email;
+
+
+            document.getElementById("deleteError").classList.add("d-none");
+
+
+            const button = document.getElementById("confirmDeleteButton");
+
+            button.disabled = false;
+
+            button.innerHTML = `
+                <i class="bi bi-trash me-1"></i>
+                Delete Authority
+            `;
+
+
+            const modal = new bootstrap.Modal(
+                document.getElementById("deleteAuthorityModal")
+            );
+
+            modal.show();
+
+        }
+
+
+        // DELETE AUTHORITY
+        async function deleteAuthority() {
+
+            if (!selectedAuthorityId) {
+                return;
+            }
+
+
+            const button = document.getElementById("confirmDeleteButton");
+
+            const errorBox = document.getElementById("deleteError");
+
+
+            button.disabled = true;
+
+            button.innerHTML = `
+                <span class="spinner-border spinner-border-sm me-1"></span>
+                Deleting...
+            `;
+
+
+            errorBox.classList.add("d-none");
+
+
+            try {
+
+                const response = await fetch(
+                    `/api/admin/authorities/${encodeURIComponent(selectedAuthorityId)}`,
+                    {
+                        method: "DELETE",
+                        credentials: "same-origin"
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to delete authority."
+                    );
+
+                }
+
+
+                bootstrap.Modal.getInstance(
+                    document.getElementById("deleteAuthorityModal")
+                ).hide();
+
+
+                alert(data.message || "Authority deleted successfully.");
+
+
+                selectedAuthorityId = null;
+
+
+                await loadAuthorities();
+
+
+            } catch (error) {
+
+                errorBox.textContent = error.message;
+
+                errorBox.classList.remove("d-none");
+
+
+            } finally {
+
+                button.disabled = false;
+
+                button.innerHTML = `
+                    <i class="bi bi-trash me-1"></i>
+                    Delete Authority
+                `;
+
+            }
+
+        }
+
+
+        // CREATE AUTHORITY
+        document.getElementById("authorityForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+
+                const button = document.getElementById("createButton");
+
+                const message = document.getElementById("formMessage");
+
+                message.innerHTML = "";
+
+
+                const authorityData = {
+
+                    name: document.getElementById("name").value.trim(),
+
+                    email: document.getElementById("email").value.trim(),
+
+                    phone: document.getElementById("phone").value.trim(),
+
+                    password: document.getElementById("password").value,
+
+                    department_id: document.getElementById("department_id").value
+
+                };
+
+
+                button.disabled = true;
+
+                button.textContent = "Creating...";
+
+
+                try {
+
+                    const response = await fetch("/api/admin/authorities", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        credentials: "same-origin",
+
+                        body: JSON.stringify(authorityData)
+
+                    });
+
+
+                    const data = await response.json();
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            data.message || "Unable to create authority."
+                        );
+
+                    }
+
+
+                    message.innerHTML = `
+                        <div class="alert alert-success">
+                            ${escapeHTML(data.message || "Authority created successfully.")}
+                        </div>
+                    `;
+
+
+                    document.getElementById("authorityForm").reset();
+
+
+                    await loadAuthorities();
+
+
+                    setTimeout(() => {
+
+                        const modalElement =
+                            document.getElementById("addAuthorityModal");
+
+                        const modal =
+                            bootstrap.Modal.getInstance(modalElement);
+
+                        if (modal) {
+                            modal.hide();
+                        }
+
+                        message.innerHTML = "";
+
+                    }, 1200);
+
+
+                } catch (err) {
+
+                    message.innerHTML = `
+                        <div class="alert alert-danger">
+                            ${escapeHTML(err.message)}
+                        </div>
+                    `;
+
+                } finally {
+
+                    button.disabled = false;
+
+                    button.innerHTML = `
+                        <i class="bi bi-person-plus me-1"></i>
+                        Create Authority
+                    `;
+
+                }
+
+            });
+
+
+        // LOGOUT
+        async function logout() {
+
+            try {
+
+                const response = await fetch("/api/logout", {
+
+                    method: "POST",
+
+                    credentials: "same-origin"
+
+                });
+
+
+                if (response.ok) {
+
+                    window.location.href = "/login";
+
+                } else {
+
+                    alert("Unable to logout. Please try again.");
+
+                }
+
+            } catch (error) {
+
+                alert("Something went wrong while logging out.");
+
+            }
+
+        }
+
+
+        // INITIAL LOAD
+        document.addEventListener("DOMContentLoaded", function() {
+
+            loadAuthorities();
+
+        });
+
+    </script>
+
+</body>
+
+</html>

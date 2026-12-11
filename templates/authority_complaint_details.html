@@ -1,0 +1,1204 @@
+?variant="standard" title="Updated Authority Complaint Details HTML" id="63821"
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint Details - CivicConnect</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        :root {
+            --bg: #07111f;
+            --bg-secondary: #0b192a;
+            --card: rgba(17, 35, 55, 0.82);
+            --card-light: rgba(24, 47, 70, 0.75);
+            --cyan: #00d9ff;
+            --cyan-light: #74eaff;
+            --text: #e8f5ff;
+            --muted: #91a9bd;
+            --border: rgba(0, 217, 255, 0.16);
+            --glow: 0 0 25px rgba(0, 217, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 10% 10%, rgba(0, 217, 255, 0.09), transparent 30%),
+                radial-gradient(circle at 90% 50%, rgba(0, 119, 255, 0.08), transparent 35%),
+                var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", sans-serif;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(7, 17, 31, 0.92);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(15px);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 21px;
+            font-weight: 750;
+            letter-spacing: .4px;
+        }
+
+        .navbar-brand i {
+            color: var(--cyan);
+        }
+
+        .back-btn {
+            background: rgba(0, 217, 255, 0.1);
+            color: var(--cyan-light);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-weight: 600;
+            padding: 9px 16px;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .back-btn:hover {
+            background: var(--cyan);
+            color: #06121f;
+            box-shadow: 0 0 18px rgba(0, 217, 255, .3);
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #102b46, #07536b);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 30px;
+            border-radius: 17px;
+            margin-bottom: 25px;
+            box-shadow: var(--glow);
+        }
+
+        .page-header::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            right: -65px;
+            top: -110px;
+            border-radius: 50%;
+            background: rgba(0, 217, 255, .12);
+            filter: blur(3px);
+        }
+
+        .page-header h2 {
+            font-weight: 750;
+            margin-bottom: 7px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #c2eaf5;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CARDS */
+
+        .section-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 24px;
+            box-shadow: var(--glow);
+            backdrop-filter: blur(14px);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--cyan-light);
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 18px;
+        }
+
+        .section-title i {
+            font-size: 21px;
+            color: var(--cyan);
+        }
+
+        .section-divider {
+            border-color: var(--border);
+            margin-bottom: 22px;
+            opacity: 1;
+        }
+
+        /* INFORMATION */
+
+        .info-box {
+            background: var(--card-light);
+            border: 1px solid rgba(0, 217, 255, .12);
+            border-radius: 11px;
+            padding: 16px;
+            height: 100%;
+            transition: .25s;
+        }
+
+        .info-box:hover {
+            border-color: rgba(0, 217, 255, .4);
+            transform: translateY(-2px);
+        }
+
+        .info-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+
+        .description-box {
+            background: rgba(8, 23, 39, .85);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--cyan);
+            border-radius: 9px;
+            padding: 18px;
+            line-height: 1.75;
+            color: #d5e9f5;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* STATUS */
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 750;
+            background: rgba(0, 217, 255, .12);
+            color: var(--cyan-light);
+            border: 1px solid rgba(0, 217, 255, .2);
+        }
+
+        /* IMAGE */
+
+        .image-container {
+            background: rgba(8, 23, 39, .8);
+            border: 1px dashed rgba(0, 217, 255, .3);
+            border-radius: 13px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        #complaintImage {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 10px;
+            cursor: zoom-in;
+            display: none;
+            margin: auto;
+        }
+
+        #complaintImage:hover {
+            opacity: .88;
+        }
+
+        #noImage,
+        #imageError {
+            color: var(--muted) !important;
+        }
+
+        /* MAP */
+
+        #complaintMap {
+            height: 320px;
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            z-index: 1;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 14px;
+            color: var(--cyan);
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .map-link:hover {
+            color: var(--cyan-light);
+            text-decoration: underline;
+        }
+
+        /* STATUS UPDATE */
+
+        .form-label {
+            font-weight: 650;
+            color: #cce6f3;
+        }
+
+        .form-control,
+        .form-select {
+            background: rgba(7, 20, 35, .9);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 12px 14px;
+            border: 1px solid rgba(0, 217, 255, .2);
+        }
+
+        .form-control::placeholder {
+            color: #718da3;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: rgba(7, 20, 35, .98);
+            color: white;
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 .2rem rgba(0, 217, 255, .12);
+        }
+
+        .form-select option {
+            background: #102338;
+            color: white;
+        }
+
+        .update-btn {
+            background: linear-gradient(120deg, #00bcd9, #087cae);
+            color: #041522;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 23px;
+            font-weight: 750;
+            transition: .25s;
+        }
+
+        .update-btn:hover {
+            background: linear-gradient(120deg, #55eaff, #00bcd9);
+            color: #041522;
+            box-shadow: 0 0 20px rgba(0, 217, 255, .25);
+            transform: translateY(-2px);
+        }
+
+        .update-btn:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .alert-info {
+            background: rgba(0, 160, 210, .12);
+            color: #a8eaff;
+            border: 1px solid rgba(0, 217, 255, .2);
+        }
+
+        /* HISTORY */
+
+        .history-item {
+            position: relative;
+            padding: 0 0 24px 30px;
+            border-left: 2px solid rgba(0, 217, 255, .25);
+            margin-left: 9px;
+        }
+
+        .history-item:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+
+        .history-dot {
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--cyan);
+            border: 3px solid #123047;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 217, 255, .4);
+        }
+
+        .history-status {
+            color: var(--cyan-light);
+            font-weight: 750;
+            font-size: 15px;
+        }
+
+        .history-remarks {
+            color: #b5c9d9;
+            margin: 7px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .history-date {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* MESSAGE */
+
+        #message .alert {
+            border-radius: 10px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 28px 10px;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            background: rgba(5, 15, 27, .6);
+        }
+
+        footer i {
+            color: var(--cyan);
+        }
+
+        /* BOOTSTRAP TEXT OVERRIDES */
+
+        .text-muted {
+            color: var(--muted) !important;
+        }
+
+        .text-danger {
+            color: #ff8585 !important;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px) {
+            .page-header {
+                padding: 23px;
+            }
+
+            .page-header h2 {
+                font-size: 22px;
+            }
+
+            .section-card {
+                padding: 18px;
+            }
+
+            #complaintMap {
+                height: 250px;
+            }
+
+            .navbar-brand {
+                font-size: 16px;
+            }
+
+            .back-btn {
+                font-size: 12px;
+                padding: 8px 11px;
+            }
+
+            .update-btn {
+                width: 100%;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .navbar-brand {
+                font-size: 14px;
+            }
+
+            .back-btn {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand text-white" href="/authority-dashboard">
+            <i class="bi bi-buildings me-2"></i>
+            CivicConnect | Authority
+        </a>
+
+        <a href="/authority-dashboard" class="back-btn">
+            <i class="bi bi-arrow-left me-1"></i>
+            Dashboard
+        </a>
+
+    </div>
+</nav>
+
+
+<div class="container py-4">
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <h2>
+            <i class="bi bi-file-earmark-text me-2"></i>
+            Complaint Details
+        </h2>
+
+        <p>
+            Review complaint information, inspect location and update progress.
+        </p>
+
+    </div>
+
+
+    <!-- MESSAGE -->
+
+    <div id="message"></div>
+
+
+    <!-- COMPLAINT INFORMATION -->
+
+    <div class="section-card">
+
+        <h5 class="section-title">
+            <i class="bi bi-info-circle"></i>
+            Complaint Information
+        </h5>
+
+        <hr class="section-divider">
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <div class="info-box">
+                    <div class="info-label">Tracking ID</div>
+                    <div class="info-value" id="complaintId">Loading...</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-box">
+                    <div class="info-label">Complaint Title</div>
+                    <div class="info-value" id="title">Loading...</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-box">
+                    <div class="info-label">Category</div>
+                    <div class="info-value" id="category">Loading...</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-box">
+                    <div class="info-label">Department</div>
+                    <div class="info-value" id="department">Loading...</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-box">
+                    <div class="info-label">Current Status</div>
+                    <div class="info-value">
+                        <span id="status" class="status-badge">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-box">
+                    <div class="info-label">Submitted Date</div>
+                    <div class="info-value" id="date">Loading...</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-4">
+
+            <div class="info-label mb-2">Complaint Description</div>
+
+            <div class="description-box" id="description">
+                Loading complaint description...
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPLAINT IMAGE -->
+
+    <div class="section-card">
+
+        <h5 class="section-title">
+            <i class="bi bi-image"></i>
+            Uploaded Complaint Image
+        </h5>
+
+        <hr class="section-divider">
+
+        <div class="image-container">
+
+            <img id="complaintImage"
+                 src=""
+                 alt="Uploaded complaint image">
+
+            <p id="noImage" class="text-muted mb-0">
+                <i class="bi bi-image me-2"></i>
+                No image uploaded for this complaint.
+            </p>
+
+            <div id="imageError" class="text-danger small mt-2"
+                 style="display:none;">
+                Unable to load the complaint image.
+            </div>
+
+        </div>
+
+        <small class="text-muted d-block mt-2">
+            Click the image to view it in a new tab.
+        </small>
+
+    </div>
+
+
+    <!-- LOCATION -->
+
+    <div class="section-card">
+
+        <h5 class="section-title">
+            <i class="bi bi-geo-alt"></i>
+            Complaint Location
+        </h5>
+
+        <hr class="section-divider">
+
+        <div class="row g-3 mb-3">
+
+            <div class="col-md-6">
+                <div class="info-box">
+                    <div class="info-label">Latitude</div>
+                    <div class="info-value" id="latitude">Not available</div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="info-box">
+                    <div class="info-label">Longitude</div>
+                    <div class="info-value" id="longitude">Not available</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="complaintMap"></div>
+
+        <div id="mapUnavailable" class="text-muted mt-3"
+             style="display:none;">
+            <i class="bi bi-geo me-2"></i>
+            Location information is not available.
+        </div>
+
+        <a id="googleMapsLink"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="map-link"
+           style="display:none;">
+
+            <i class="bi bi-map me-1"></i>
+            Open location in Google Maps
+
+        </a>
+
+    </div>
+
+
+    <!-- STATUS UPDATE -->
+
+    <div class="section-card">
+
+        <h5 class="section-title">
+            <i class="bi bi-arrow-repeat"></i>
+            Update Complaint Status
+        </h5>
+
+        <hr class="section-divider">
+
+        <div class="alert alert-info small">
+
+            <i class="bi bi-info-circle me-2"></i>
+
+            Update the complaint status after reviewing the issue and recording
+            the appropriate work progress.
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Select New Status
+            </label>
+
+            <select id="newStatus" class="form-select">
+
+                <option value="">Select Status</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Remarks
+            </label>
+
+            <textarea id="remarks"
+                      class="form-control"
+                      rows="4"
+                      placeholder="Enter work progress or resolution remarks..."></textarea>
+
+        </div>
+
+        <button id="updateButton"
+                class="update-btn"
+                onclick="updateStatus()">
+
+            <i class="bi bi-check-circle me-2"></i>
+            Update Status
+
+        </button>
+
+    </div>
+
+
+    <!-- HISTORY -->
+
+    <div class="section-card">
+
+        <h5 class="section-title">
+            <i class="bi bi-clock-history"></i>
+            Complaint History
+        </h5>
+
+        <hr class="section-divider">
+
+        <div id="history">
+
+            <div class="text-muted">
+                <div class="spinner-border spinner-border-sm me-2"></div>
+                Loading complaint history...
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <i class="bi bi-buildings me-1"></i>
+
+        CivicConnect - AI-Powered Public Grievance System
+
+        <br>
+
+        <span>Making communities better through responsible civic reporting.</span>
+
+    </div>
+
+</footer>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+<script>
+
+const complaintId = window.location.pathname.split("/").pop();
+
+let complaintMap = null;
+let complaintMarker = null;
+
+
+// STATUS BADGE
+
+function getStatusClass(status) {
+
+    const classes = {
+
+        "Submitted": "bg-primary-subtle text-primary",
+
+        "Under Review": "bg-info-subtle text-info-emphasis",
+
+        "Approved": "bg-success-subtle text-success",
+
+        "Assigned": "bg-warning-subtle text-warning-emphasis",
+
+        "In Progress": "bg-primary-subtle text-primary",
+
+        "Resolved": "bg-success-subtle text-success",
+
+        "Rejected": "bg-danger-subtle text-danger"
+
+    };
+
+    return classes[status] || "bg-secondary-subtle text-secondary";
+
+}
+
+
+// LOAD COMPLAINT
+
+async function loadComplaint() {
+
+    try {
+
+        const response = await fetch(
+            `/api/authority/complaints/${encodeURIComponent(complaintId)}`,
+            {
+                credentials: "same-origin"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message || "Unable to load complaint"
+            );
+
+        }
+
+        const complaint = data.complaint;
+
+        if (!complaint) {
+            throw new Error("Complaint information not found.");
+        }
+
+
+        // BASIC INFORMATION
+
+        document.getElementById("complaintId").textContent =
+            complaint.complaint_id ?? "-";
+
+        document.getElementById("title").textContent =
+            complaint.title || "Not available";
+
+        document.getElementById("category").textContent =
+            complaint.category || "Not available";
+
+        document.getElementById("department").textContent =
+            complaint.department || "Not available";
+
+        document.getElementById("description").textContent =
+            complaint.description || "No description provided.";
+
+
+        const statusElement = document.getElementById("status");
+
+        statusElement.textContent = complaint.status || "Unknown";
+
+        statusElement.className =
+            "status-badge " + getStatusClass(complaint.status);
+
+
+        document.getElementById("date").textContent =
+            complaint.created_at || "Not available";
+
+
+        // IMAGE
+
+        const image = document.getElementById("complaintImage");
+
+        const noImage = document.getElementById("noImage");
+
+        const imageError = document.getElementById("imageError");
+
+
+        image.style.display = "none";
+        noImage.style.display = "block";
+        imageError.style.display = "none";
+
+
+        if (complaint.image_path) {
+
+            image.src =
+                `/api/authority/complaints/${encodeURIComponent(complaintId)}/view-image`;
+
+            image.onload = function() {
+
+                image.style.display = "block";
+                noImage.style.display = "none";
+
+            };
+
+            image.onerror = function() {
+
+                image.style.display = "none";
+                noImage.style.display = "none";
+                imageError.style.display = "block";
+
+            };
+
+            image.onclick = function() {
+
+                window.open(
+                    image.src,
+                    "_blank",
+                    "noopener,noreferrer"
+                );
+
+            };
+
+        }
+
+
+        // LOCATION
+
+        const lat = Number(complaint.latitude);
+
+        const lng = Number(complaint.longitude);
+
+        const hasLocation =
+            complaint.latitude !== null &&
+            complaint.latitude !== undefined &&
+            complaint.longitude !== null &&
+            complaint.longitude !== undefined &&
+            complaint.latitude !== "" &&
+            complaint.longitude !== "" &&
+            Number.isFinite(lat) &&
+            Number.isFinite(lng) &&
+            lat >= -90 && lat <= 90 &&
+            lng >= -180 && lng <= 180;
+
+
+        if (hasLocation) {
+
+            document.getElementById("latitude").textContent = lat;
+
+            document.getElementById("longitude").textContent = lng;
+
+            document.getElementById("mapUnavailable").style.display = "none";
+
+            document.getElementById("complaintMap").style.display = "block";
+
+
+            if (!complaintMap) {
+
+                complaintMap = L.map("complaintMap").setView(
+                    [lat, lng],
+                    16
+                );
+
+                L.tileLayer(
+                    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                    {
+                        attribution: "&copy; OpenStreetMap contributors"
+                    }
+                ).addTo(complaintMap);
+
+                complaintMarker = L.marker([lat, lng])
+                    .addTo(complaintMap)
+                    .bindPopup("Complaint Location");
+
+            } else {
+
+                complaintMap.setView([lat, lng], 16);
+
+                complaintMarker.setLatLng([lat, lng]);
+
+            }
+
+            complaintMarker.openPopup();
+
+
+            document.getElementById("googleMapsLink").href =
+                `https://www.google.com/maps?q=${lat},${lng}`;
+
+            document.getElementById("googleMapsLink").style.display =
+                "inline-block";
+
+
+            setTimeout(() => {
+
+                complaintMap.invalidateSize();
+
+            }, 200);
+
+
+        } else {
+
+            document.getElementById("latitude").textContent =
+                "Not available";
+
+            document.getElementById("longitude").textContent =
+                "Not available";
+
+            document.getElementById("complaintMap").style.display =
+                "none";
+
+            document.getElementById("mapUnavailable").style.display =
+                "block";
+
+            document.getElementById("googleMapsLink").style.display =
+                "none";
+
+        }
+
+
+        // COMPLAINT HISTORY
+
+        const historyDiv = document.getElementById("history");
+
+        historyDiv.replaceChildren();
+
+        if (complaint.history && complaint.history.length > 0) {
+
+            complaint.history.forEach(record => {
+
+                const item = document.createElement("div");
+
+                item.className = "history-item";
+
+
+                const dot = document.createElement("div");
+
+                dot.className = "history-dot";
+
+
+                const heading = document.createElement("div");
+
+                heading.className = "history-status";
+
+                heading.textContent = record.status || "Status Updated";
+
+
+                const remarks = document.createElement("p");
+
+                remarks.className = "history-remarks";
+
+                remarks.textContent =
+                    record.remarks || "No remarks provided.";
+
+
+                const date = document.createElement("small");
+
+                date.className = "history-date";
+
+                date.textContent =
+                    record.updated_at || "Date not available";
+
+
+                item.append(
+                    dot,
+                    heading,
+                    remarks,
+                    date
+                );
+
+                historyDiv.appendChild(item);
+
+            });
+
+        } else {
+
+            historyDiv.textContent = "No complaint history available.";
+
+        }
+
+
+    } catch (error) {
+
+        showMessage(error.message, "danger");
+
+        document.getElementById("history").textContent =
+            "Unable to load complaint history.";
+
+    }
+
+}
+
+
+// SHOW MESSAGE
+
+function showMessage(message, type) {
+
+    const messageDiv = document.getElementById("message");
+
+    messageDiv.replaceChildren();
+
+    const alert = document.createElement("div");
+
+    alert.className = `alert alert-${type} alert-dismissible fade show`;
+
+    alert.textContent = message;
+
+    const closeButton = document.createElement("button");
+
+    closeButton.type = "button";
+
+    closeButton.className = "btn-close";
+
+    closeButton.setAttribute("data-bs-dismiss", "alert");
+
+    alert.appendChild(closeButton);
+
+    messageDiv.appendChild(alert);
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// UPDATE STATUS
+
+async function updateStatus() {
+
+    const newStatus =
+        document.getElementById("newStatus").value;
+
+    const remarks =
+        document.getElementById("remarks").value.trim();
+
+
+    if (!newStatus) {
+
+        showMessage("Please select a status.", "warning");
+
+        return;
+
+    }
+
+
+    const updateButton =
+        document.getElementById("updateButton");
+
+    updateButton.disabled = true;
+
+    updateButton.innerHTML =
+        `<span class="spinner-border spinner-border-sm me-2"></span>Updating...`;
+
+
+    try {
+
+        const response = await fetch(
+            `/api/authority/complaints/${encodeURIComponent(complaintId)}/status`,
+            {
+                method: "PUT",
+
+                credentials: "same-origin",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    status: newStatus,
+
+                    remarks: remarks
+
+                })
+
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message || "Status update failed"
+            );
+
+        }
+
+
+        showMessage(
+            "Complaint status updated successfully!",
+            "success"
+        );
+
+
+        document.getElementById("newStatus").value = "";
+
+        document.getElementById("remarks").value = "";
+
+
+        await loadComplaint();
+
+
+    } catch (error) {
+
+        showMessage(error.message, "danger");
+
+    } finally {
+
+        updateButton.disabled = false;
+
+        updateButton.innerHTML =
+            `<i class="bi bi-check-circle me-2"></i>Update Status`;
+
+    }
+
+}
+
+
+// INITIAL LOAD
+
+loadComplaint();
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+.env
+venv/
+__pycache__/
+*.pyc
+# Python environment
+.venv/
+
+# Environment secrets
+.env.*
+!.env.example
+
+# IDE and logs
+.vscode/
+*.log
+
+# Test files
+.pytest_cache/
+.coverage
+
+# OS files
+.DS_Store
+Thumbs.db
+# Uploaded complaint images and files
+uploads/*
+!uploads/.gitkeep

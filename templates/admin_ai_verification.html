@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Verification - CivicConnect</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #06111f;
+            --background-light: #0a1b2d;
+            --card: rgba(17, 39, 59, 0.88);
+            --card-light: rgba(24, 52, 75, 0.75);
+            --cyan: #00d9ff;
+            --cyan-dark: #00a9d4;
+            --text: #e7f4ff;
+            --muted: #91a9bf;
+            --border: rgba(0, 217, 255, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 10% 10%, rgba(0, 180, 220, 0.12), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(0, 100, 180, 0.13), transparent 30%),
+                var(--background);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(7, 24, 40, 0.96);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 22px;
+            font-weight: 750;
+            letter-spacing: 0.3px;
+        }
+
+        .navbar-brand:hover {
+            color: var(--cyan);
+        }
+
+        .navbar-brand i {
+            color: var(--cyan);
+        }
+
+        .navbar-text {
+            color: var(--muted);
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            border-radius: 9px;
+            padding: 8px 16px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .logout-btn:hover {
+            background: var(--cyan);
+            color: #06111f;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.35);
+        }
+
+        /* MAIN CONTAINER */
+
+        .main-container {
+            padding-top: 30px;
+            padding-bottom: 35px;
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #0c263c, #103b56);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22);
+        }
+
+        .page-header::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            right: -70px;
+            top: -100px;
+            border-radius: 50%;
+            background: rgba(0, 217, 255, 0.08);
+            filter: blur(5px);
+        }
+
+        .page-header h2 {
+            font-weight: 750;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header h2 i {
+            color: var(--cyan);
+        }
+
+        .page-header p {
+            color: #b4c9dc;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* SUMMARY CARDS */
+
+        .summary-card {
+            height: 100%;
+            padding: 22px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+            transition: 0.25s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 217, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.09);
+        }
+
+        .summary-icon {
+            width: 49px;
+            height: 49px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 14px;
+        }
+
+        .icon-blue {
+            background: rgba(0, 180, 255, 0.15);
+            color: #35cfff;
+        }
+
+        .icon-orange {
+            background: rgba(255, 166, 0, 0.15);
+            color: #ffbd4a;
+        }
+
+        .icon-green {
+            background: rgba(0, 220, 150, 0.15);
+            color: #36e6ad;
+        }
+
+        .icon-purple {
+            background: rgba(170, 120, 255, 0.15);
+            color: #b99aff;
+        }
+
+        .summary-card h3 {
+            font-size: 29px;
+            font-weight: 750;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .summary-card p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* CONTENT CARD */
+
+        .content-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 24px;
+            margin-top: 25px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-card h5 {
+            color: white;
+            font-weight: 750;
+        }
+
+        .content-card small,
+        .text-muted {
+            color: var(--muted) !important;
+        }
+
+        /* INPUTS */
+
+        .form-label {
+            color: #c5d9e9;
+        }
+
+        .form-control,
+        .form-select {
+            background: #0b2033;
+            color: white;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 9px;
+            padding: 11px 13px;
+        }
+
+        .form-control::placeholder {
+            color: #7892a9;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: #0b2033;
+            color: white;
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.12);
+        }
+
+        .form-select option {
+            background: #0b2033;
+            color: white;
+        }
+
+        /* TABLE */
+
+        .table-responsive {
+            border-radius: 10px;
+        }
+
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+            color: #d8e9f6;
+            --bs-table-bg: transparent;
+            --bs-table-color: #d8e9f6;
+            --bs-table-hover-color: white;
+            --bs-table-hover-bg: rgba(0, 217, 255, 0.07);
+            --bs-table-border-color: rgba(0, 217, 255, 0.10);
+        }
+
+        .table thead th {
+            background: #102d43;
+            color: var(--cyan);
+            font-size: 13px;
+            font-weight: 750;
+            white-space: nowrap;
+            padding: 16px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table tbody td {
+            padding: 15px 14px;
+            font-size: 14px;
+            color: #c5d8e8;
+            border-color: rgba(0, 217, 255, 0.09);
+        }
+
+        .table tbody tr:hover {
+            background: rgba(0, 217, 255, 0.06);
+        }
+
+        /* STATUS BADGES */
+
+        .badge {
+            padding: 8px 11px;
+            border-radius: 20px;
+            font-weight: 650;
+            font-size: 11px;
+        }
+
+        .status-pending {
+            background: rgba(255, 183, 0, 0.14);
+            color: #ffc857;
+            border: 1px solid rgba(255, 183, 0, 0.3);
+        }
+
+        .status-reviewed {
+            background: rgba(0, 220, 150, 0.13);
+            color: #46e8b1;
+            border: 1px solid rgba(0, 220, 150, 0.3);
+        }
+
+        .status-flagged {
+            background: rgba(255, 75, 100, 0.14);
+            color: #ff8193;
+            border: 1px solid rgba(255, 75, 100, 0.3);
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            border-radius: 9px;
+            padding: 8px 13px;
+            font-weight: 650;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(110deg, #008fbd, #00c9e8) !important;
+            border: none !important;
+            color: #031521 !important;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(110deg, #00b5dc, #45e6ff) !important;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.25);
+            color: #031521 !important;
+        }
+
+        .btn-success {
+            background: linear-gradient(110deg, #009f76, #00d69b) !important;
+            border: none !important;
+            color: #031b17 !important;
+        }
+
+        .btn-success:hover {
+            background: #00e2a5 !important;
+            color: #031b17 !important;
+        }
+
+        .btn-outline-secondary {
+            border: 1px solid #557187;
+            color: #c6d8e7;
+        }
+
+        .btn-outline-secondary:hover {
+            background: #29445a;
+            border-color: #66869f;
+            color: white !important;
+        }
+
+        .btn-outline-primary {
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--cyan);
+            border-color: var(--cyan);
+            color: #06111f;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+        }
+
+        /* MODALS */
+
+        .modal-content {
+            background: #0d2236;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            color: var(--text);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-header {
+            background: linear-gradient(110deg, #102d43, #123d55);
+            border-bottom: 1px solid var(--border);
+            color: white;
+        }
+
+        .modal-title {
+            font-weight: 750;
+        }
+
+        .modal-title i {
+            color: var(--cyan) !important;
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+
+        .detail-label {
+            color: #8faabe;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: 650;
+            color: white;
+            margin-bottom: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        /* HISTORY TABLE */
+
+        .modal .table thead th {
+            background: #17364d;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 15px;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 42px;
+            display: block;
+            margin-bottom: 12px;
+            color: var(--cyan);
+        }
+
+        /* ALERTS */
+
+        .alert-danger {
+            background: rgba(255, 70, 90, 0.12);
+            border: 1px solid rgba(255, 70, 90, 0.3);
+            color: #ff9aa8;
+        }
+
+        /* SPINNER */
+
+        .spinner-border {
+            color: var(--cyan) !important;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            color: #7892a9;
+            padding: 25px 10px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(0, 217, 255, 0.08);
+        }
+
+        .footer p {
+            color: #a8bfd1;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .main-container {
+                padding-top: 20px;
+            }
+
+            .page-header {
+                padding: 22px;
+            }
+
+            .page-header h2 {
+                font-size: 23px;
+            }
+
+            .content-card {
+                padding: 15px;
+            }
+
+            .summary-card {
+                padding: 17px;
+            }
+
+            .summary-card h3 {
+                font-size: 25px;
+            }
+
+            .table thead th,
+            .table tbody td {
+                padding: 12px 10px;
+            }
+
+            .navbar-brand {
+                font-size: 18px;
+            }
+
+            .logout-btn {
+                padding: 7px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <a class="navbar-brand text-decoration-none" href="/admin-dashboard">
+                <i class="bi bi-shield-check me-2"></i>CivicConnect
+            </a>
+
+            <div class="d-flex align-items-center gap-3">
+
+                <span class="navbar-text d-none d-md-inline">
+                    <i class="bi bi-person-circle me-1"></i>Administrator
+                </span>
+
+                <button class="logout-btn" onclick="logout()">
+                    <i class="bi bi-box-arrow-right me-1"></i>Logout
+                </button>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container main-container">
+
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+
+            <h2>
+                <i class="bi bi-robot me-2"></i>AI Verification Management
+            </h2>
+
+            <p class="mb-0 mt-2">
+                Review AI-generated verification results and manage suspicious
+                or duplicate complaint submissions.
+            </p>
+
+        </div>
+
+
+        <!-- SUMMARY CARDS -->
+        <div class="row g-3">
+
+            <div class="col-md-3 col-6">
+                <div class="summary-card">
+
+                    <div class="summary-icon icon-blue">
+                        <i class="bi bi-clipboard-data"></i>
+                    </div>
+
+                    <h3 id="totalCount">0</h3>
+                    <p>Total Records</p>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-3 col-6">
+                <div class="summary-card">
+
+                    <div class="summary-icon icon-orange">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+
+                    <h3 id="pendingCount">0</h3>
+                    <p>Pending Review</p>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-3 col-6">
+                <div class="summary-card">
+
+                    <div class="summary-icon icon-green">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <h3 id="reviewedCount">0</h3>
+                    <p>Reviewed</p>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-3 col-6">
+                <div class="summary-card">
+
+                    <div class="summary-icon icon-purple">
+                        <i class="bi bi-shield-exclamation"></i>
+                    </div>
+
+                    <h3 id="flaggedCount">0</h3>
+                    <p>Flagged Records</p>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- VERIFICATION TABLE -->
+        <div class="content-card">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+
+                <div>
+
+                    <h5>
+                        <i class="bi bi-list-check me-2" style="color: var(--cyan);"></i>
+                        Verification Records
+                    </h5>
+
+                    <small>
+                        View and review AI verification results.
+                    </small>
+
+                </div>
+
+                <button class="btn btn-primary" onclick="loadVerifications()">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+
+                    <label class="form-label fw-semibold">
+                        Search Complaint ID
+                    </label>
+
+                    <input type="text"
+                           id="searchInput"
+                           class="form-control"
+                           placeholder="Enter complaint ID..."
+                           oninput="applyFilters()">
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label fw-semibold">
+                        Filter by Status
+                    </label>
+
+                    <select id="statusFilter"
+                            class="form-select"
+                            onchange="applyFilters()">
+
+                        <option value="All">All Statuses</option>
+                        <option value="Pending Review">Pending Review</option>
+                        <option value="Reviewed">Reviewed</option>
+                        <option value="Flagged">Flagged</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Verification ID</th>
+                            <th>Complaint ID</th>
+                            <th>Duplicate Score</th>
+                            <th>Image Result</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="verificationTableBody">
+
+                        <tr>
+                            <td colspan="7" class="text-center py-4">
+                                <div class="spinner-border"></div>
+                                <p class="mt-2 mb-0">Loading records...</p>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PAGINATION -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+
+                <small id="paginationInfo">
+                    Showing 0 records
+                </small>
+
+                <div id="paginationButtons" class="d-flex gap-2"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- REVIEW MODAL -->
+    <div class="modal fade" id="reviewModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        <i class="bi bi-clipboard-check me-2"></i>
+                        Review Verification
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"></button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+
+                        <div class="detail-label">
+                            Verification ID
+                        </div>
+
+                        <div class="detail-value" id="reviewVerificationId">
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <div class="detail-label">
+                            Complaint ID
+                        </div>
+
+                        <div class="detail-value" id="reviewComplaintId">
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Review Decision
+                        </label>
+
+                        <select id="reviewDecision" class="form-select">
+
+                            <option value="not_duplicate">
+                                Not Duplicate
+                            </option>
+
+                            <option value="duplicate">
+                                Duplicate
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Review Remarks
+                        </label>
+
+                        <textarea id="reviewRemarks"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Enter your review remarks..."></textarea>
+
+                    </div>
+
+
+                    <div id="reviewError" class="alert alert-danger d-none"></div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-success"
+                            id="submitReviewButton"
+                            onclick="submitReview()">
+
+                        <i class="bi bi-check-circle me-1"></i>
+                        Submit Review
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HISTORY MODAL -->
+    <div class="modal fade" id="historyModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        <i class="bi bi-clock-history me-2"></i>
+                        Review History
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"></button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+                    <div id="historyContent">
+
+                        <div class="text-center py-4">
+
+                            <div class="spinner-border"></div>
+
+                            <p class="mt-2">
+                                Loading history...
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="footer">
+
+        <p class="mb-1">
+            © 2026 CivicConnect. All rights reserved.
+        </p>
+
+        <small>
+            AI-Powered Public Grievance Management System
+        </small>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+
+        let allVerifications = [];
+        let filteredVerifications = [];
+
+        let currentPage = 1;
+        const recordsPerPage = 10;
+
+        let selectedVerification = null;
+
+
+        // HTML ESCAPING
+        function escapeHTML(value) {
+
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        // FORMAT DATE
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+                return "-";
+            }
+
+            const date = new Date(dateValue);
+
+            if (isNaN(date.getTime())) {
+                return escapeHTML(dateValue);
+            }
+
+            return date.toLocaleString();
+
+        }
+
+
+        // GET STATUS CLASS
+        function getStatusClass(status) {
+
+            const value = String(status || "").toLowerCase();
+
+            if (value.includes("pending")) {
+                return "status-pending";
+            }
+
+            if (
+                value.includes("flagged") ||
+                value.includes("duplicate") ||
+                value.includes("confirmed")
+            ) {
+                return "status-flagged";
+            }
+
+            return "status-reviewed";
+
+        }
+
+
+        // CHECK WHETHER A RECORD HAS BEEN REVIEWED
+        function isReviewed(status) {
+
+            const value = String(status || "").toLowerCase();
+
+            return (
+                value === "reviewed" ||
+                value === "confirmed duplicate" ||
+                value === "not duplicate"
+            );
+
+        }
+
+
+        // LOAD VERIFICATION RECORDS
+        async function loadVerifications() {
+
+            const tbody = document.getElementById("verificationTableBody");
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="text-center py-4">
+                        <div class="spinner-border"></div>
+                        <p class="mt-2 mb-0">Loading records...</p>
+                    </td>
+                </tr>
+            `;
+
+            try {
+
+                const response = await fetch("/api/admin/ai-verifications", {
+                    method: "GET",
+                    credentials: "same-origin"
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to load verification records."
+                    );
+                }
+
+                allVerifications = Array.isArray(data)
+                    ? data
+                    : (data.verifications || data.records || []);
+
+                updateSummary();
+
+                applyFilters();
+
+            } catch (error) {
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center py-4" style="color:#ff8193;">
+                            <i class="bi bi-exclamation-circle me-1"></i>
+                            ${escapeHTML(error.message)}
+                        </td>
+                    </tr>
+                `;
+
+            }
+
+        }
+
+
+        // UPDATE SUMMARY CARDS
+        function updateSummary() {
+
+            const total = allVerifications.length;
+
+            const pending = allVerifications.filter(item =>
+                String(item.verification_status || "").toLowerCase() === "pending review"
+            ).length;
+
+            const reviewed = allVerifications.filter(item =>
+                isReviewed(item.verification_status)
+            ).length;
+
+            const flagged = allVerifications.filter(item => {
+
+                const status = String(
+                    item.verification_status || ""
+                ).toLowerCase();
+
+                return (
+                    status === "flagged" ||
+                    status === "confirmed duplicate"
+                );
+
+            }).length;
+
+
+            document.getElementById("totalCount").textContent = total;
+
+            document.getElementById("pendingCount").textContent = pending;
+
+            document.getElementById("reviewedCount").textContent = reviewed;
+
+            document.getElementById("flaggedCount").textContent = flagged;
+
+        }
+
+
+        // APPLY SEARCH AND FILTER
+        function applyFilters() {
+
+            const searchValue = document
+                .getElementById("searchInput")
+                .value.trim()
+                .toLowerCase();
+
+            const statusValue = document
+                .getElementById("statusFilter")
+                .value;
+
+
+            filteredVerifications = allVerifications.filter(item => {
+
+                const complaintId = String(
+                    item.complaint_id ?? ""
+                ).toLowerCase();
+
+                const matchesSearch = complaintId.includes(searchValue);
+
+                const status = String(
+                    item.verification_status || ""
+                ).toLowerCase();
+
+                let matchesStatus = true;
+
+                if (statusValue === "Pending Review") {
+                    matchesStatus = status === "pending review";
+                }
+
+                else if (statusValue === "Reviewed") {
+                    matchesStatus = isReviewed(status);
+                }
+
+                else if (statusValue === "Flagged") {
+                    matchesStatus =
+                        status === "flagged" ||
+                        status === "confirmed duplicate";
+                }
+
+                return matchesSearch && matchesStatus;
+
+            });
+
+
+            currentPage = 1;
+
+            displayVerifications();
+
+        }
+
+
+        // DISPLAY TABLE RECORDS
+        function displayVerifications() {
+
+            const tbody = document.getElementById("verificationTableBody");
+
+            tbody.innerHTML = "";
+
+
+            if (filteredVerifications.length === 0) {
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <i class="bi bi-inbox"></i>
+                                <h6>No verification records found</h6>
+                                <p class="mb-0">
+                                    Try changing your search or filter.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+
+                document.getElementById("paginationInfo").textContent =
+                    "Showing 0 records";
+
+                document.getElementById("paginationButtons").innerHTML = "";
+
+                return;
+
+            }
+
+
+            const startIndex = (currentPage - 1) * recordsPerPage;
+
+            const endIndex = startIndex + recordsPerPage;
+
+            const pageRecords = filteredVerifications.slice(
+                startIndex,
+                endIndex
+            );
+
+
+            pageRecords.forEach(item => {
+
+                const status = item.verification_status || "Unknown";
+
+                const duplicateScore = item.duplicate_score;
+
+                const scoreText =
+                    duplicateScore === null || duplicateScore === undefined
+                        ? "-"
+                        : `${Number(duplicateScore).toFixed(2)}%`;
+
+                const row = document.createElement("tr");
+
+
+                row.innerHTML = `
+                    <td>${escapeHTML(item.verification_id)}</td>
+
+                    <td>
+                        <span class="fw-semibold">
+                            #${escapeHTML(item.complaint_id)}
+                        </span>
+                    </td>
+
+                    <td>${escapeHTML(scoreText)}</td>
+
+                    <td>${escapeHTML(item.image_result || "-")}</td>
+
+                    <td>
+                        <span class="badge ${getStatusClass(status)}">
+                            ${escapeHTML(status)}
+                        </span>
+                    </td>
+
+                    <td>${escapeHTML(formatDate(item.created_at))}</td>
+
+                    <td>
+                        <div class="d-flex gap-2">
+
+                            <button class="btn btn-sm btn-primary review-btn">
+                                <i class="bi bi-pencil-square"></i>
+                                Review
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-secondary history-btn"
+                                    title="View Review History">
+                                <i class="bi bi-clock-history"></i>
+                            </button>
+
+                        </div>
+                    </td>
+                `;
+
+
+                row.querySelector(".review-btn").addEventListener("click", () => {
+                    openReviewModal(item);
+                });
+
+
+                row.querySelector(".history-btn").addEventListener("click", () => {
+                    openHistoryModal(item.verification_id);
+                });
+
+
+                tbody.appendChild(row);
+
+            });
+
+
+            document.getElementById("paginationInfo").textContent =
+                `Showing ${startIndex + 1}-${Math.min(endIndex, filteredVerifications.length)} of ${filteredVerifications.length} records`;
+
+
+            displayPagination();
+
+        }
+
+
+        // PAGINATION
+        function displayPagination() {
+
+            const totalPages = Math.ceil(
+                filteredVerifications.length / recordsPerPage
+            );
+
+            const container = document.getElementById("paginationButtons");
+
+            container.innerHTML = "";
+
+
+            if (totalPages <= 1) {
+                return;
+            }
+
+
+            const previousButton = document.createElement("button");
+
+            previousButton.className = "btn btn-outline-primary btn-sm";
+
+            previousButton.textContent = "Previous";
+
+            previousButton.disabled = currentPage === 1;
+
+            previousButton.onclick = () => {
+
+                if (currentPage > 1) {
+
+                    currentPage--;
+
+                    displayVerifications();
+
+                }
+
+            };
+
+            container.appendChild(previousButton);
+
+
+            const pageLabel = document.createElement("span");
+
+            pageLabel.className = "align-self-center px-2";
+
+            pageLabel.textContent = `Page ${currentPage} of ${totalPages}`;
+
+            container.appendChild(pageLabel);
+
+
+            const nextButton = document.createElement("button");
+
+            nextButton.className = "btn btn-outline-primary btn-sm";
+
+            nextButton.textContent = "Next";
+
+            nextButton.disabled = currentPage === totalPages;
+
+            nextButton.onclick = () => {
+
+                if (currentPage < totalPages) {
+
+                    currentPage++;
+
+                    displayVerifications();
+
+                }
+
+            };
+
+            container.appendChild(nextButton);
+
+        }
+
+
+        // OPEN REVIEW MODAL
+        function openReviewModal(item) {
+
+            selectedVerification = item;
+
+            document.getElementById("reviewVerificationId").textContent =
+                item.verification_id;
+
+            document.getElementById("reviewComplaintId").textContent =
+                item.complaint_id;
+
+
+            document.getElementById("reviewDecision").value =
+                "not_duplicate";
+
+            document.getElementById("reviewRemarks").value =
+                item.review_remarks || "";
+
+            document.getElementById("reviewError").classList.add("d-none");
+
+
+            const modal = bootstrap.Modal.getOrCreateInstance(
+                document.getElementById("reviewModal")
+            );
+
+            modal.show();
+
+        }
+
+
+        // SUBMIT REVIEW
+        async function submitReview() {
+
+            if (!selectedVerification) {
+                return;
+            }
+
+
+            const decision = document.getElementById("reviewDecision").value;
+
+            const remarks = document.getElementById("reviewRemarks").value.trim();
+
+            const errorBox = document.getElementById("reviewError");
+
+            const submitButton = document.getElementById("submitReviewButton");
+
+
+            errorBox.classList.add("d-none");
+
+            submitButton.disabled = true;
+
+            submitButton.innerHTML = `
+                <span class="spinner-border spinner-border-sm me-1"></span>
+                Submitting...
+            `;
+
+
+            try {
+
+                const response = await fetch(
+                    `/api/admin/ai-verifications/${selectedVerification.verification_id}/review`,
+                    {
+                        method: "PUT",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        credentials: "same-origin",
+
+                        body: JSON.stringify({
+                            decision: decision,
+                            remarks: remarks
+                        })
+
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to submit review."
+                    );
+                }
+
+
+                bootstrap.Modal.getInstance(
+                    document.getElementById("reviewModal")
+                ).hide();
+
+
+                alert(data.message || "Review submitted successfully.");
+
+                await loadVerifications();
+
+
+            } catch (error) {
+
+                errorBox.textContent = error.message;
+
+                errorBox.classList.remove("d-none");
+
+            } finally {
+
+                submitButton.disabled = false;
+
+                submitButton.innerHTML = `
+                    <i class="bi bi-check-circle me-1"></i>
+                    Submit Review
+                `;
+
+            }
+
+        }
+
+
+        // OPEN REVIEW HISTORY
+        async function openHistoryModal(verificationId) {
+
+            const historyContent = document.getElementById("historyContent");
+
+
+            historyContent.innerHTML = `
+                <div class="text-center py-4">
+                    <div class="spinner-border"></div>
+                    <p class="mt-2">Loading history...</p>
+                </div>
+            `;
+
+
+            const modal = bootstrap.Modal.getOrCreateInstance(
+                document.getElementById("historyModal")
+            );
+
+            modal.show();
+
+
+            try {
+
+                const response = await fetch(
+                    `/api/admin/ai-verifications/${encodeURIComponent(verificationId)}/history`,
+                    {
+                        method: "GET",
+                        credentials: "same-origin"
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to load review history."
+                    );
+                }
+
+
+                const history = Array.isArray(data)
+                    ? data
+                    : (
+                        data.review_history ||
+                        data.history ||
+                        data.reviews ||
+                        []
+                    );
+
+
+                if (!Array.isArray(history) || history.length === 0) {
+
+                    historyContent.innerHTML = `
+                        <div class="empty-state">
+                            <i class="bi bi-clock-history"></i>
+                            <h6>No review history available</h6>
+                            <p class="mb-0">
+                                This verification has not been reviewed yet.
+                            </p>
+                        </div>
+                    `;
+
+                    return;
+
+                }
+
+
+                let html = `
+                    <div class="mb-3">
+
+                        <span class="badge bg-primary">
+                            Verification ID: ${escapeHTML(verificationId)}
+                        </span>
+
+                        <span class="badge status-reviewed ms-2">
+                            Total Reviews: ${history.length}
+                        </span>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-hover">
+
+                            <thead>
+                                <tr>
+                                    <th>Review ID</th>
+                                    <th>Reviewed By</th>
+                                    <th>Decision</th>
+                                    <th>Remarks</th>
+                                    <th>Reviewed At</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                `;
+
+
+                history.forEach(review => {
+
+                    const reviewerName =
+                        review.reviewer_name ||
+                        review.reviewed_by ||
+                        "-";
+
+                    html += `
+                        <tr>
+
+                            <td>
+                                ${escapeHTML(review.review_id ?? "-")}
+                            </td>
+
+                            <td>
+                                ${escapeHTML(reviewerName)}
+                            </td>
+
+                            <td>
+                                <span class="badge ${getStatusClass(review.decision)}">
+                                    ${escapeHTML(review.decision || "-")}
+                                </span>
+                            </td>
+
+                            <td>
+                                ${escapeHTML(review.remarks || "-")}
+                            </td>
+
+                            <td>
+                                ${escapeHTML(formatDate(review.reviewed_at))}
+                            </td>
+
+                        </tr>
+                    `;
+
+                });
+
+
+                html += `
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                `;
+
+
+                historyContent.innerHTML = html;
+
+
+            } catch (error) {
+
+                historyContent.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-circle me-2"></i>
+                        ${escapeHTML(error.message)}
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+        // LOGOUT
+        async function logout() {
+
+            try {
+
+                const response = await fetch("/api/logout", {
+                    method: "POST",
+                    credentials: "same-origin"
+                });
+
+                if (response.ok) {
+
+                    window.location.href = "/login";
+
+                } else {
+
+                    alert("Unable to logout. Please try again.");
+
+                }
+
+            } catch (error) {
+
+                alert("Something went wrong while logging out.");
+
+            }
+
+        }
+
+
+        // INITIAL LOAD
+        document.addEventListener("DOMContentLoaded", function () {
+
+            loadVerifications();
+
+        });
+
+    </script>
+
+</body>
+
+</html>

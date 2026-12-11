@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Complaints - CivicConnect</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+
+        :root {
+            --bg: #07111f;
+            --card: rgba(16, 35, 57, 0.85);
+            --cyan: #00d9ff;
+            --cyan-light: #70edff;
+            --text: #eaf7ff;
+            --muted: #91a9bf;
+            --border: rgba(0, 217, 255, 0.18);
+            --success: #42e6a4;
+            --danger: #ff647c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 10% 10%, rgba(0, 217, 255, 0.09), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(0, 110, 255, 0.10), transparent 30%),
+                var(--bg);
+
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(7, 17, 31, 0.94);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .navbar-brand {
+            color: var(--text) !important;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .navbar-brand i {
+            color: var(--cyan);
+            margin-right: 8px;
+        }
+
+        .btn-dashboard {
+            background: rgba(0, 217, 255, 0.10);
+            color: var(--cyan);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 8px 14px;
+        }
+
+        .btn-dashboard:hover {
+            background: var(--cyan);
+            color: #06121f;
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            background:
+                linear-gradient(120deg,
+                    rgba(0, 217, 255, 0.14),
+                    rgba(15, 50, 85, 0.75));
+
+            border: 1px solid var(--border);
+            color: white;
+            padding: 34px 30px;
+            border-radius: 16px;
+            margin-top: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .page-header h2 {
+            font-weight: bold;
+        }
+
+        .page-header h2 i {
+            color: var(--cyan);
+            margin-right: 8px;
+        }
+
+        .page-header p {
+            color: #b6d1e5;
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        /* STAT CARDS */
+
+        .stat-card {
+            background: var(--card);
+            padding: 23px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            height: 100%;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+            transition: 0.25s;
+            backdrop-filter: blur(12px);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 217, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.08);
+        }
+
+        .stat-card h3 {
+            color: var(--cyan);
+            font-weight: bold;
+            font-size: 29px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .stat-icon {
+            font-size: 30px;
+            color: var(--cyan);
+            opacity: 0.85;
+        }
+
+        /* CONTENT CARD */
+
+        .content-card {
+            background: var(--card);
+            padding: 27px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+            margin-top: 28px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(12px);
+        }
+
+        .section-title {
+            color: var(--cyan);
+            font-weight: bold;
+        }
+
+        /* SEARCH */
+
+        .form-control,
+        .form-select {
+            background: rgba(5, 18, 32, 0.85);
+            color: var(--text);
+            border-radius: 9px;
+            padding: 11px 13px;
+            border: 1px solid rgba(145, 190, 220, 0.22);
+        }
+
+        .form-control::placeholder {
+            color: #718ba2;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: rgba(5, 18, 32, 0.95);
+            color: white;
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.13);
+        }
+
+        .form-select option {
+            background: #0b192b;
+            color: white;
+        }
+
+        /* TABLE */
+
+        .table-responsive {
+            border-radius: 10px;
+        }
+
+        .table {
+            vertical-align: middle;
+            margin-bottom: 0;
+            color: var(--text);
+            --bs-table-color: var(--text);
+            --bs-table-bg: transparent;
+            --bs-table-hover-color: white;
+            --bs-table-hover-bg: rgba(0, 217, 255, 0.055);
+        }
+
+        .table thead th {
+            background: rgba(0, 217, 255, 0.09);
+            color: var(--cyan);
+            font-size: 13px;
+            white-space: nowrap;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table tbody td {
+            padding: 16px;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(145, 190, 220, 0.10);
+            color: #d9eaf6;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* STATUS BADGES */
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+            border: 1px solid transparent;
+        }
+
+        .status-submitted {
+            background: rgba(0, 140, 255, 0.15);
+            color: #62baff;
+            border-color: rgba(0, 140, 255, 0.3);
+        }
+
+        .status-under-review {
+            background: rgba(255, 190, 60, 0.12);
+            color: #ffd16b;
+            border-color: rgba(255, 190, 60, 0.3);
+        }
+
+        .status-approved,
+        .status-assigned {
+            background: rgba(166, 115, 255, 0.14);
+            color: #c5a5ff;
+            border-color: rgba(166, 115, 255, 0.3);
+        }
+
+        .status-in-progress {
+            background: rgba(0, 217, 255, 0.12);
+            color: var(--cyan);
+            border-color: rgba(0, 217, 255, 0.3);
+        }
+
+        .status-resolved {
+            background: rgba(66, 230, 164, 0.12);
+            color: var(--success);
+            border-color: rgba(66, 230, 164, 0.3);
+        }
+
+        .status-rejected {
+            background: rgba(255, 100, 124, 0.12);
+            color: var(--danger);
+            border-color: rgba(255, 100, 124, 0.3);
+        }
+
+        /* BUTTONS */
+
+        .btn-view {
+            background: linear-gradient(120deg, #00c9e8, #008ebd);
+            color: #06121f;
+            border-radius: 7px;
+            border: none;
+            font-size: 13px;
+            padding: 8px 13px;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .btn-view:hover {
+            background: var(--cyan-light);
+            color: #06121f;
+            transform: translateY(-2px);
+        }
+
+        .btn-refresh {
+            background: rgba(0, 217, 255, 0.10);
+            color: var(--cyan);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 8px 13px;
+        }
+
+        .btn-refresh:hover {
+            background: var(--cyan);
+            color: #06121f;
+        }
+
+        /* MESSAGE */
+
+        #message {
+            border-radius: 9px;
+            padding: 14px;
+            margin-bottom: 20px;
+            background: rgba(0, 217, 255, 0.08);
+            color: var(--cyan);
+            border: 1px solid var(--border);
+        }
+
+        #message.alert-warning {
+            background: rgba(255, 190, 60, 0.10);
+            color: #ffd16b;
+            border-color: rgba(255, 190, 60, 0.25);
+        }
+
+        #message.alert-danger {
+            background: rgba(255, 100, 124, 0.10);
+            color: var(--danger);
+            border-color: rgba(255, 100, 124, 0.25);
+        }
+
+        #message.alert-success {
+            background: rgba(66, 230, 164, 0.10);
+            color: var(--success);
+            border-color: rgba(66, 230, 164, 0.25);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: rgba(4, 12, 23, 0.96);
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            padding: 20px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 576px) {
+
+            .page-header {
+                padding: 24px 19px;
+            }
+
+            .page-header h2 {
+                font-size: 23px;
+            }
+
+            .content-card {
+                padding: 17px;
+            }
+
+            .stat-card {
+                padding: 18px;
+            }
+
+            .stat-card h3 {
+                font-size: 25px;
+            }
+
+            .navbar-brand {
+                font-size: 20px;
+            }
+
+            .table tbody td {
+                padding: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="/citizen-dashboard">
+            <i class="bi bi-buildings"></i>
+            CivicConnect
+        </a>
+
+        <a href="/citizen-dashboard"
+           class="btn btn-dashboard btn-sm">
+
+            <i class="bi bi-arrow-left"></i>
+            Dashboard
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <h2>
+            <i class="bi bi-clipboard-check"></i>
+            My Complaints
+        </h2>
+
+        <p>
+            Track your submitted complaints and monitor their progress.
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h3 id="totalCount">0</h3>
+                        <p>Total Complaints</p>
+                    </div>
+
+                    <i class="bi bi-file-earmark-text stat-icon"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h3 id="pendingCount">0</h3>
+                        <p>Pending Complaints</p>
+                    </div>
+
+                    <i class="bi bi-clock-history stat-icon"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h3 id="resolvedCount">0</h3>
+                        <p>Resolved Complaints</p>
+                    </div>
+
+                    <i class="bi bi-check-circle stat-icon"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPLAINT TABLE -->
+
+    <div class="content-card">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+            <h5 class="section-title mb-0">
+                <i class="bi bi-clock-history me-2"></i>
+                Complaint History
+            </h5>
+
+            <button class="btn btn-refresh btn-sm"
+                    onclick="loadComplaints()">
+
+                <i class="bi bi-arrow-clockwise"></i>
+                Refresh
+
+            </button>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6">
+
+                <input type="text"
+                       id="searchInput"
+                       class="form-control"
+                       placeholder="Search by ID, title or category..."
+                       oninput="filterComplaints()">
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <select id="statusFilter"
+                        class="form-select"
+                        onchange="filterComplaints()">
+
+                    <option value="">All Statuses</option>
+
+                    <option value="Submitted">Submitted</option>
+
+                    <option value="Under Review">Under Review</option>
+
+                    <option value="Approved">Approved</option>
+
+                    <option value="Assigned">Assigned</option>
+
+                    <option value="In Progress">In Progress</option>
+
+                    <option value="Resolved">Resolved</option>
+
+                    <option value="Rejected">Rejected</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- MESSAGE -->
+
+        <div id="message" class="alert alert-info">
+
+            <i class="bi bi-hourglass-split"></i>
+            Loading your complaints...
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+                        <th>Tracking ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="complaintsTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 CivicConnect | Building Better Communities Together
+
+</footer>
+
+
+<script>
+
+let allComplaints = [];
+
+
+// ======================================
+// STATUS BADGE
+// ======================================
+
+function getStatusClass(status) {
+
+    const normalized = (status || "").toLowerCase().replace(/\s+/g, "-");
+
+    const statusClasses = {
+
+        "submitted": "status-submitted",
+
+        "under-review": "status-under-review",
+
+        "approved": "status-approved",
+
+        "assigned": "status-assigned",
+
+        "in-progress": "status-in-progress",
+
+        "resolved": "status-resolved",
+
+        "rejected": "status-rejected"
+
+    };
+
+    return statusClasses[normalized] || "status-submitted";
+
+}
+
+
+// ======================================
+// UPDATE STATISTICS
+// ======================================
+
+function updateStatistics(complaints) {
+
+    document.getElementById("totalCount").textContent =
+        complaints.length;
+
+    const resolved = complaints.filter(
+        complaint => complaint.status === "Resolved"
+    ).length;
+
+    document.getElementById("resolvedCount").textContent =
+        resolved;
+
+    document.getElementById("pendingCount").textContent =
+        complaints.length - resolved;
+
+}
+
+
+// ======================================
+// LOAD COMPLAINTS
+// ======================================
+
+async function loadComplaints() {
+
+    const message = document.getElementById("message");
+
+    const table = document.getElementById("complaintsTable");
+
+    message.style.display = "block";
+
+    message.className = "alert alert-info";
+
+    message.innerHTML =
+        '<i class="bi bi-hourglass-split"></i> Loading your complaints...';
+
+    table.replaceChildren();
+
+    try {
+
+        const response = await fetch("/api/complaints", {
+            credentials: "same-origin"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message || "Unable to load complaints."
+            );
+
+        }
+
+        allComplaints = result.complaints || [];
+
+        updateStatistics(allComplaints);
+
+        if (allComplaints.length === 0) {
+
+            message.className = "alert alert-info text-center";
+
+            message.innerHTML =
+                '<i class="bi bi-info-circle"></i> You have not submitted any complaints yet.';
+
+            return;
+
+        }
+
+        message.style.display = "none";
+
+        filterComplaints();
+
+    }
+
+    catch (error) {
+
+        message.style.display = "block";
+
+        message.className = "alert alert-danger";
+
+        message.textContent = error.message;
+
+    }
+
+}
+
+
+// ======================================
+// FILTER COMPLAINTS
+// ======================================
+
+function filterComplaints() {
+
+    const searchValue =
+        document.getElementById("searchInput").value.toLowerCase();
+
+    const statusValue =
+        document.getElementById("statusFilter").value;
+
+    const filtered = allComplaints.filter(complaint => {
+
+        const searchText = [
+
+            complaint.complaint_id,
+            complaint.title,
+            complaint.category,
+            complaint.department
+
+        ].join(" ").toLowerCase();
+
+        const matchesSearch =
+            searchText.includes(searchValue);
+
+        const matchesStatus =
+            !statusValue || complaint.status === statusValue;
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+    displayComplaints(filtered);
+
+}
+
+
+// ======================================
+// DISPLAY COMPLAINTS
+// ======================================
+
+function displayComplaints(complaints) {
+
+    const table = document.getElementById("complaintsTable");
+
+    table.replaceChildren();
+
+    const message = document.getElementById("message");
+
+    if (complaints.length === 0) {
+
+        message.style.display = "block";
+
+        message.className = "alert alert-warning text-center";
+
+        message.innerHTML =
+            '<i class="bi bi-search"></i> No complaints match your search or filter.';
+
+        return;
+
+    }
+
+    message.style.display = "none";
+
+
+    complaints.forEach(complaint => {
+
+        const row = document.createElement("tr");
+
+
+        // COMPLAINT INFORMATION
+
+        const values = [
+
+            complaint.complaint_id,
+            complaint.title,
+            complaint.category,
+            complaint.department || "Not assigned"
+
+        ];
+
+
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value ?? "-";
+
+            row.appendChild(cell);
+
+        });
+
+
+        // STATUS
+
+        const statusCell = document.createElement("td");
+
+        const badge = document.createElement("span");
+
+        badge.className =
+            "status-badge " + getStatusClass(complaint.status);
+
+        badge.textContent = complaint.status || "Unknown";
+
+        statusCell.appendChild(badge);
+
+        row.appendChild(statusCell);
+
+
+        // DATE
+
+        const dateCell = document.createElement("td");
+
+        dateCell.textContent = complaint.created_at || "-";
+
+        row.appendChild(dateCell);
+
+
+        // VIEW DETAILS
+
+        const actionCell = document.createElement("td");
+
+        const button = document.createElement("a");
+
+        button.href =
+            `/complaint-details/${encodeURIComponent(complaint.complaint_id)}`;
+
+        button.className = "btn btn-view";
+
+        button.innerHTML =
+            '<i class="bi bi-eye"></i> View Details';
+
+        actionCell.appendChild(button);
+
+        row.appendChild(actionCell);
+
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+// ======================================
+// INITIAL LOAD
+// ======================================
+
+loadComplaints();
+
+</script>
+
+</body>
+</html>
